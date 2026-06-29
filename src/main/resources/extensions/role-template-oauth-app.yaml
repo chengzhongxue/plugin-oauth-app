@@ -1,0 +1,73 @@
+apiVersion: v1alpha1
+kind: "Role"
+metadata:
+  name: role-template-manage-oauth-app
+  labels:
+    halo.run/role-template: "true"
+  annotations:
+    rbac.authorization.halo.run/dependencies: |
+      [ "role-template-view-oauth-app" ]
+    rbac.authorization.halo.run/module: "OAuth 应用"
+    rbac.authorization.halo.run/display-name: "应用管理"
+    rbac.authorization.halo.run/ui-permissions: |
+      ["plugin:oauth:app:manage"]
+rules:
+  - apiGroups: [ "oauthapp.kunkunyu.com" ]
+    resources: [ "applications", "applications/generate-new-client-secret"]
+    verbs: [ "create", "patch", "update", "delete", "deletecollection" ]
+
+---
+
+apiVersion: v1alpha1
+kind: "Role"
+metadata:
+  name: role-template-view-oauth-app
+  labels:
+    halo.run/role-template: "true"
+  annotations:
+    rbac.authorization.halo.run/module: "OAuth 应用"
+    rbac.authorization.halo.run/display-name: "应用查看"
+    rbac.authorization.halo.run/ui-permissions: |
+      ["plugin:oauth:app:view"]
+rules:
+  - apiGroups: [ "oauthapp.kunkunyu.com" ]
+    resources: [ "applications" ]
+    verbs: [ "get", "list" ]
+  - apiGroups: [ "console.api.oauthapp.kunkunyu.com" ]
+    resources: [ "applications" ]
+    verbs: [ "get", "list" ]
+
+---
+
+apiVersion: v1alpha1
+kind: "Role"
+metadata:
+  name: role-template-view-oauth-app-user
+  labels:
+    halo.run/role-template: "true"
+  annotations:
+    rbac.authorization.halo.run/module: "OAuth 应用"
+    rbac.authorization.halo.run/display-name: "查看用户信息"
+rules:
+  - apiGroups: [ "api.oauthapp.kunkunyu.com" ]
+    resources: [ "user" ]
+    verbs: [ "*" ]
+
+
+---
+
+apiVersion: v1alpha1
+kind: "Role"
+metadata:
+  name: role-template-forum-uc-oauth-app
+  labels:
+    halo.run/role-template: "true"
+  annotations:
+    rbac.authorization.halo.run/module: "OAuth 应用"
+    rbac.authorization.halo.run/display-name: "用户应用管理"
+    rbac.authorization.halo.run/ui-permissions: |
+      ["uc:plugin:oauth:app:manage"]
+rules:
+  - apiGroups: [ "uc.api.oauthapp.kunkunyu.com" ]
+    resources: [ "applications" ]
+    verbs: [ "get", "list", "create", "update", "delete", "deletecollection" ]

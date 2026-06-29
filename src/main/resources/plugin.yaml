@@ -1,0 +1,19 @@
+apiVersion: plugin.halo.run/v1alpha1
+kind: Plugin
+metadata:
+  name: oauth-app
+  annotations:
+    "store.halo.run/app-id": "app-sjhgvazm"
+spec:
+  enabled: true
+  requires: ">=2.22.0"
+  version: "1.1.0"
+  author:
+    name: 困困鱼
+    website: https://github.com/chengzhongxue
+  logo: logo.svg
+  homepage: https://www.halo.run/store/apps/app-sjhgvazm
+  repo: https://github.com/chengzhongxue/plugin-oauth-app
+  issues: https://github.com/chengzhongxue/plugin-oauth-app/issues
+  displayName: "OAuth 应用管理"
+  description: "OAuth 2.0 认证服务提供商"

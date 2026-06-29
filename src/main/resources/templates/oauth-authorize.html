@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html th:lang="${#locale.toLanguageTag}">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title th:text="${'授权应用程序' + ' - ' + site.title}"></title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 500px;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .content {
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .content:has(> .alert) {
+            padding-top: 30px;
+        }
+
+        .greeting {
+            font-size: 18px;
+            color: #333;
+            margin-bottom: 30px;
+            font-weight: 500;
+            text-align: center;
+        }
+
+        .greeting strong {
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        .app-name {
+            font-size: 20px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .app-website {
+            font-size: 14px;
+            color: #667eea;
+            text-decoration: none;
+            word-break: break-all;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .app-website:hover {
+            text-decoration: underline;
+        }
+
+        .app-description {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .warning-text {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.6;
+            background: #fafafa;
+            border-left: 3px solid #ffc107;
+            padding: 12px 15px;
+            border-radius: 4px;
+            margin-top: 15px;
+        }
+
+        .alert {
+            padding: 14px 16px;
+            margin-bottom: 20px;
+            border: 1px solid transparent;
+            border-radius: 6px;
+            font-size: 14px;
+            line-height: 1.5;
+            animation: slideDown 0.3s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .alert strong {
+            font-weight: 600;
+        }
+
+        .alert-error {
+            color: #721c24;
+            background: linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%);
+            border-color: #f1b0b7;
+            box-shadow: 0 2px 8px rgba(114, 28, 36, 0.15);
+        }
+
+        .alert-error strong {
+            color: #721c24;
+        }
+
+        .alert-error strong:before {
+            content: '❌ ';
+            margin-right: 6px;
+        }
+
+        .permission-box {
+            background: white;
+            border: 1px solid #e8e8e8;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 30px;
+            text-align: left;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        }
+
+        .permission-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: #222;
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .permission-item {
+            font-size: 14px;
+            color: #555;
+            padding: 10px 0;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .permission-item:last-child {
+            border-bottom: none;
+            padding-top: 15px;
+            margin-top: 5px;
+        }
+
+        .permission-item span:first-child {
+            display: inline-block;
+            width: 60px;
+            color: #999;
+            font-weight: 500;
+            flex-shrink: 0;
+        }
+
+        .permission-item span:last-child,
+        .permission-item a {
+            flex: 1;
+            color: #333;
+            word-break: break-all;
+        }
+
+        .permission-item a {
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        .permission-item a:hover {
+            text-decoration: underline;
+        }
+
+        .actions {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 35px;
+        }
+
+        .action-form {
+            flex: 1;
+            max-width: 140px;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-approve {
+            background: #0e1731;
+            color: white;
+        }
+
+        .btn-approve:hover {
+            transform: translateY(-1px);
+        }
+
+        .btn-approve:active {
+            transform: translateY(0);
+        }
+
+        .btn-reject {
+            background: #fff;
+            color: #666;
+            border: 1.5px solid #ddd;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        }
+
+        .btn-reject:hover {
+            background: #f9f9f9;
+            border-color: #bbb;
+            color: #333;
+        }
+
+        .btn-reject:active {
+            background: #f0f0f0;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                border-radius: 8px;
+            }
+
+            .content {
+                padding: 30px 20px;
+            }
+
+            .actions {
+                gap: 12px;
+                margin-top: 30px;
+            }
+
+            .action-form {
+                max-width: 100%;
+            }
+
+            .btn {
+                padding: 10px 20px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <div class="content" th:with="contributor = ${contributorFinder.getContributor(username)}">
+
+        <div class="alert alert-error" role="alert" th:if="${not #strings.isEmpty(error)}">
+            <strong>
+                <span th:text="${errorMessage}"></span>
+            </strong>
+        </div>
+
+        <!-- 错误时的返回按钮 -->
+        <div class="actions" th:if="${not #strings.isEmpty(error) and not #strings.isEmpty(redirectUri)}">
+            <a th:href="${redirectUri}" 
+               class="btn btn-reject" 
+               style="width: 100%; display: block; text-decoration: none; text-align: center;">
+                返回
+            </a>
+        </div>
+
+        <th:block th:unless="${not #strings.isEmpty(error)}">
+            <div class="greeting">
+                你好，<strong th:text="${contributor.displayName}"></strong>
+            </div>
+
+            <div class="permission-box">
+                <div class="permission-title">你即将登录：</div>
+
+                <div class="permission-item">
+                    <span>系统：</span>
+                    <span th:text="${app.displayName}"></span>
+                </div>
+
+                <div class="permission-item">
+                    <span>网站：</span>
+                    <a th:text="${app.website}" th:href="${app.website}" target="_blank"></a>
+                </div>
+
+                <div class="permission-item">
+                    <span>描述：</span>
+                    <span th:text="${app.description}"></span>
+                </div>
+
+                <div class="warning-text">
+                    ⚠️ 如果你允许，对方将能获取你的用户基本信息。请决定是否允许？
+                </div>
+            </div>
+
+            <div class="actions">
+                <form method="post" th:action="@{/login/oauth/authorize}" class="action-form">
+                    <input type="hidden" name="clientId" th:value="${clientId}" />
+                    <input type="hidden" name="redirectUri" th:value="${redirectUri}" />
+                    <input type="hidden" name="state" th:value="${state}" />
+                    <input type="hidden" name="approve" th:value="true" />
+                    <button type="submit" class="btn btn-approve">允许</button>
+                </form>
+                <form method="post" th:action="@{/login/oauth/authorize}" class="action-form">
+                    <input type="hidden" name="clientId" th:value="${clientId}" />
+                    <input type="hidden" name="redirectUri" th:value="${redirectUri}" />
+                    <input type="hidden" name="state" th:value="${state}" />
+                    <input type="hidden" name="approve" th:value="false" />
+                    <button type="submit" class="btn btn-reject">拒绝</button>
+                </form>
+            </div>
+        </th:block>
+    </div>
+</div>
+</body>
+
+</html>
